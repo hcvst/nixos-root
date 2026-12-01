@@ -69,11 +69,11 @@
       homeConfigurations = {
         hcvst = inputs.home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
+          extraSpecialArgs = { inherit inputs; };
           modules = [
             ./home/hcvst/generic.nix
-            inputs.sops-nix.homeManagerModules.sops
-	    inputs.nix-index-database.homeModules.default
-          ];
+          ]
+          ++ import ./home/common/shared-modules.nix inputs;
         };
       };
 

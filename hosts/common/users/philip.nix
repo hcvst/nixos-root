@@ -1,14 +1,10 @@
 {
   pkgs,
   config,
-  lib,
-  inputs,
   ...
 }:
 {
-  imports = [
-    inputs.home-manager.nixosModules.home-manager
-  ];
+  imports = [ ../home-manager.nix ];
 
   users.users.philip = {
     isNormalUser = true;
@@ -25,12 +21,5 @@
 
   programs.zsh.enable = true;
 
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-    users.philip = import ../../../home/philip/${config.networking.hostName}.nix;
-    sharedModules = [
-      inputs.sops-nix.homeManagerModules.sops
-    ];
-  };
+  home-manager.users.philip = import ../../../home/philip/${config.networking.hostName}.nix;
 }

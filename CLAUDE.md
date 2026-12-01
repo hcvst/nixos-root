@@ -75,8 +75,18 @@ Modules are split three ways, following the Misterio77/nix-config layout:
 **The host↔home wiring is by filename.** `hosts/common/users/hcvst.nix` does
 `users.hcvst = import ../../../home/hcvst/${config.networking.hostName}.nix`. Adding a host that
 imports a user module therefore *requires* creating `home/<user>/<newhostname>.nix`, or evaluation
-fails with a missing-path error. The same holds for `hhvst`. `kvst` and `lena` are plain system users
-with no Home Manager config.
+fails with a missing-path error. The same holds for `hhvst`. `kvst` is a plain system user with no
+Home Manager config; `lena` has a minimal inline one in her user module.
+
+**The Home Manager wiring itself lives in one place.** `hosts/common/home-manager.nix` sets
+`useGlobalPkgs`, `useUserPackages`, `extraSpecialArgs` (which is what makes `inputs` available to
+home modules) and `home-manager.sharedModules`; every file in `hosts/common/users/` imports it and
+then only declares its own `users.users.<name>` and `home-manager.users.<name>`. It hangs off the
+user modules rather than `common/global` because `ultkv`, `ummhc` and `uhvhc` do not import
+`common/global`. The list of third-party Home Manager modules (sops-nix, nix-index-database) lives
+in `home/common/shared-modules.nix`, read both from there and by the standalone
+`homeConfigurations.hcvst` in [flake.nix](flake.nix) - so adding one is a single line in a single
+file.
 
 Desktop environments are two halves the same way:
 `hosts/common/optional/desktop/<wm>.nix` enables the compositor, greeter and session,

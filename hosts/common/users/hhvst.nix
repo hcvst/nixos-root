@@ -1,14 +1,10 @@
 {
   pkgs,
   config,
-  lib,
-  inputs,
   ...
 }:
 {
-  imports = [
-    inputs.home-manager.nixosModules.home-manager
-  ];
+  imports = [ ../home-manager.nix ];
 
   users.users.hhvst = {
     isNormalUser = true;
@@ -22,12 +18,5 @@
 
   programs.zsh.enable = true;
 
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-    users.hhvst = import ../../../home/hhvst/${config.networking.hostName}.nix;
-    sharedModules = [
-      inputs.sops-nix.homeManagerModules.sops
-    ];
-  };
+  home-manager.users.hhvst = import ../../../home/hhvst/${config.networking.hostName}.nix;
 }
