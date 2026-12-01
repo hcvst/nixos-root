@@ -3,6 +3,9 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-25.11";
+    # Used only for claude-code (see home/common/optional/claude-code.nix): the
+    # pinned 25.11 lags upstream by hundreds of releases.
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     # comin provides GitOps for Nixos
     comin = {
       url = "github:nlewo/comin";

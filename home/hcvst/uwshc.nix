@@ -4,6 +4,7 @@
     ./global
     ../common/optional/sops.nix
     ../common/optional/pet.nix
+    ../common/optional/claude-code.nix
   ];
 
   programs.starship.settings.palette = lib.mkForce "oceanic";
